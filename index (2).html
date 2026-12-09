@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1233">
+<title>Noam.Stocks - קורס מסחר</title>
+<meta name="description" content="קורס מסחר בשוק ההון למתחילים מאפס, אונליין ופרונטלי, עם ליווי אישי עד שמבינים את השיטה.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F6FA}
+a{text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #FFD43B;outline-offset:3px}
+input::placeholder{color:#7C8092}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:28px;font-weight:500;color:#2A3BFF;margin-inline-start:16px;line-height:1}
+details[open] summary::after{content:"\2212"}
+.num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.eyebrow{display:inline-block;align-self:flex-start;font-size:14px;font-weight:700;letter-spacing:.4px;color:#2A3BFF;background:#E8EBFF;padding:6px 14px;border-radius:999px}
+.cap{font-size:15px;font-weight:500;color:#11131E;line-height:1.4}
+.cap .num{background:#E8EBFF;color:#1F2FD6;font-weight:700;padding:1px 8px;border-radius:6px}
+.phone{border:6px solid #11131E;border-radius:32px;overflow:hidden;background:#11131E;box-shadow:0 18px 40px rgba(11,18,51,.18);display:block;line-height:0}
+.phone img{width:100%;height:auto;display:block}
+.stickycta{display:none;position:fixed;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;min-height:58px;align-items:center;justify-content:center;background:#FFD43B;color:#11131E;font-weight:800;font-size:19px;border-radius:14px;box-shadow:0 10px 30px rgba(11,18,51,.35);text-decoration:none}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.swipehint{display:none}
+@media (max-width:640px){
+html{-webkit-text-size-adjust:100%}
+.navlinks,header a[href="#join"],.numbers{display:none !important}
+header{min-height:68px !important}
+section[style*="96px"]{padding-top:56px !important;padding-bottom:56px !important}
+[style*="font-size:13px"],[style*="font-size:14px"]{font-size:15px !important}
+[style*="font-size:15px"]{font-size:16px !important}
+[style*="font-size:16px"]{font-size:17px !important}
+p[style*="font-size:20px"],p[style*="font-size:21px"]{font-size:19px !important;line-height:1.7}
+h1{font-size:38px !important;line-height:1.14 !important;letter-spacing:-.5px !important}
+h2{font-size:30px !important;line-height:1.18 !important}
+#join h2{font-size:36px !important}
+.eyebrow{font-size:15px !important}
+.badge{font-size:15px !important;line-height:1.45;border-radius:14px !important;padding:8px 14px !important}
+.cap{font-size:17px !important}
+.herogrid{padding:16px 0 56px !important;gap:36px !important}
+.hero ul{font-size:18px !important;gap:14px !important}
+.hero ul li{align-items:flex-start !important}
+.hero ul svg{margin-top:3px}
+.ctarow{flex-direction:column;align-items:stretch !important;width:100%;gap:12px !important}
+section a[href="#join"],section a[href="#results"]{width:100%;box-sizing:border-box;justify-content:center;text-align:center}
+.collage{aspect-ratio:auto !important;max-width:none !important;display:flex;justify-content:center;padding:8px 0}
+.collage::before{content:"";position:absolute;inset:-6% -8%;background:radial-gradient(closest-side,rgba(42,59,255,.5),rgba(42,59,255,0));z-index:0}
+.cp1,.cp3{display:none !important}
+.cp2{position:relative !important;top:auto !important;left:auto !important;width:64% !important;max-width:260px}
+.swipehint{display:block;margin:-30px 0 -16px;font-size:15px;color:#6A6F83}
+.gallery{flex-wrap:nowrap !important;justify-content:flex-start !important;gap:16px !important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;margin-inline:-24px;padding:0 24px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gallery::-webkit-scrollbar{display:none}
+.gallery figure{flex:0 0 auto;width:min(72vw,280px) !important;scroll-snap-align:start}
+.ctabox{padding:26px 22px !important;border-radius:18px !important;gap:18px !important}
+.step{display:grid !important;grid-template-columns:48px 1fr;gap:6px 16px !important;align-items:start;padding:22px !important}
+.step>div:first-child{grid-row:1 / span 2;width:48px !important;height:48px !important}
+.step h3{font-size:22px !important;line-height:1.3;align-self:center}
+.step p{line-height:1.65}
+.aboutlogo{aspect-ratio:auto !important;padding:32px 0;gap:16px !important;border-radius:20px !important}
+.aboutlogo svg{width:84px;height:84px}
+.aboutlogo span{font-size:30px !important}
+summary{min-height:72px !important;font-size:19px !important;line-height:1.4;padding:10px 0}
+details>p{font-size:17px;line-height:1.7;padding-inline-end:36px}
+.joinform{padding:24px !important;border-radius:18px !important;gap:20px !important}
+.joinform label{font-size:16px !important}
+.joinform input,.joinform select{height:56px !important}
+.legal{font-size:15px !important;line-height:1.75 !important}
+footer{padding-bottom:116px !important}
+.stickycta{display:flex;transition:transform .3s ease,opacity .3s ease}
+.js .stickycta:not(.show){transform:translateY(160%);opacity:0;pointer-events:none}
+}
+</style>
+</head>
+<body>
+<div dir="rtl" style="background:#F5F6FA;color:#11131E;font-family:'Heebo',system-ui,sans-serif;font-size:18px;line-height:1.65;overflow-x:hidden">
+
+<!-- HERO -->
+<section class="hero" style="background:#0B1233;color:#FFFFFF;position:relative">
+<div style="max-width:1200px;margin:0 auto;padding:0 24px">
+<header style="min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+<div role="img" aria-label="Noam.Stocks" style="display:inline-flex;align-items:center;gap:10px;direction:ltr;unicode-bidi:isolate">
+<svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" style="fill:#2A3BFF"></rect><path d="M17 47V18L47 47V18" fill="none" style="stroke:#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="47" cy="18" r="6.5" style="fill:#FFD43B"></circle></svg>
+<span style="font-size:24px;font-weight:800;line-height:1;letter-spacing:-.3px">Noam<span style="color:#FFD43B">.</span>Stocks</span>
+</div>
+<nav style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">
+<a class="navlinks" href="#results" style="min-height:44px;padding:0 14px;display:inline-flex;align-items:center;font-size:15px;font-weight:500;color:#C9CEEA">תוצאות</a>
+<a class="navlinks" href="#method" style="min-height:44px;padding:0 14px;display:inline-flex;align-items:center;font-size:15px;font-weight:500;color:#C9CEEA">השיטה</a>
+<a class="navlinks" href="#about" style="min-height:44px;padding:0 14px;display:inline-flex;align-items:center;font-size:15px;font-weight:500;color:#C9CEEA">על המנחה</a>
+<a class="navlinks" href="#faq" style="min-height:44px;padding:0 14px;display:inline-flex;align-items:center;font-size:15px;font-weight:500;color:#C9CEEA">שאלות</a>
+<a href="#join" style="min-height:46px;padding:0 24px;display:inline-flex;align-items:center;font-weight:700;font-size:15px;background:#FFD43B;color:#11131E;border-radius:10px;margin-inline-start:10px">השאירו פרטים</a>
+</nav>
+</header>
+
+<div class="herogrid" style="display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding:48px 0 96px">
+<div style="flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:26px;align-items:flex-start">
+<div class="badge" style="font-size:14px;font-weight:700;color:#FFD43B;border:1px solid rgba(255,212,59,.5);padding:6px 14px;border-radius:999px">קורס מסחר למתחילים · אונליין ופרונטלי · מחזור חדש בסוף החודש</div>
+<h1 style="margin:0;font-size:clamp(40px,5.8vw,76px);font-weight:900;line-height:1.08;letter-spacing:-1px;text-wrap:balance">רוצים ללמוד לסחור בשוק ההון? <span style="color:#FFD43B">הגעתם למקום הנכון.</span></h1>
+<p style="margin:0;font-size:21px;max-width:540px;color:#D5D9F2">קורס מעשי למתחילים מאפס, בהובלת Noam.Stocks, סוחר מקצועי עם 5 שנים בשוק ההון.</p>
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:19px;font-weight:500">
+<li style="display:flex;align-items:center;gap:12px"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" style="flex:none"><circle cx="13" cy="13" r="13" style="fill:#FFD43B"></circle><path d="M7.5 13.5l4 4 7-8" fill="none" style="stroke:#0B1233" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>לומדים מאפס, בלי שום ידע קודם</li>
+<li style="display:flex;align-items:center;gap:12px"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" style="flex:none"><circle cx="13" cy="13" r="13" style="fill:#FFD43B"></circle><path d="M7.5 13.5l4 4 7-8" fill="none" style="stroke:#0B1233" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>אונליין או פרונטלי, לפי מה שנוח לכם</li>
+<li style="display:flex;align-items:center;gap:12px"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" style="flex:none"><circle cx="13" cy="13" r="13" style="fill:#FFD43B"></circle><path d="M7.5 13.5l4 4 7-8" fill="none" style="stroke:#0B1233" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>ליווי אישי עד שמבינים את השיטה</li>
+</ul>
+<div class="ctarow" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+<a href="#join" style="min-height:60px;padding:0 36px;display:inline-flex;align-items:center;font-size:19px;font-weight:700;background:#FFD43B;color:#11131E;border-radius:12px">אני רוצה לשמוע פרטים</a>
+<a href="#results" style="min-height:60px;padding:0 26px;display:inline-flex;align-items:center;font-size:18px;font-weight:500;color:#FFFFFF;border:1px solid rgba(255,255,255,.4);border-radius:12px">לצפות בתוצאות</a>
+</div>
+</div>
+
+<div style="flex:1 1 400px;min-width:0;display:flex;justify-content:center">
+<div class="collage" style="position:relative;width:100%;max-width:520px;aspect-ratio:1 / 1.02">
+<div class="phone cp1" style="position:absolute;top:14%;left:0;width:34%;z-index:1"><img src="proof-3-tron.webp" alt="גרף TRON עם רווח של 4,250 דולר"></div>
+<div class="phone cp2" style="position:absolute;top:0;left:31%;width:38%;z-index:2;box-shadow:0 28px 60px rgba(0,0,0,.45)"><img src="proof-2-weekly.webp" alt="תשואה שבועית של 95.08 אחוז"></div>
+<div class="phone cp3" style="position:absolute;top:14%;right:0;width:34%;z-index:1"><img src="proof-1-gpro.webp" alt="מניית GPRO עם שינוי יומי של 78.73 אחוז"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- NUMBERS -->
+<section class="numbers" style="background:#FFFFFF;border-bottom:1px solid #DDE0EA">
+<div style="max-width:1200px;margin:0 auto;padding:0 24px">
+<div style="display:flex;flex-wrap:wrap">
+
+
+
+
+</div>
+
+</div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<section style="padding:96px 0">
+<div style="max-width:1200px;margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;gap:40px 72px;align-items:flex-start">
+<div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<div class="eyebrow">למי זה מתאים</div>
+<h2 style="margin:0;font-size:clamp(32px,4.4vw,54px);font-weight:900;line-height:1.12;letter-spacing:-.6px;text-wrap:balance">לא צריך להבין כלום בשוק ההון. <span style="color:#2A3BFF">זה בדיוק הרעיון.</span></h2>
+</div>
+<div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:20px;font-size:20px;color:#3B4054;padding-top:8px">
+<p style="margin:0">הקורס נבנה לאנשים שמעולם לא סחרו. אתם בוחרים איך ללמוד: <b style="color:#11131E">אונליין או פרונטלי</b>.</p>
+<p style="margin:0">המחזור הקרוב נפתח <b style="color:#11131E">בסוף החודש</b>.</p>
+<p style="margin:0">הליווי לא נגמר במפגש האחרון. אני איתכם <b style="color:#11131E">עד שאתם מבינים את השיטה</b>.</p>
+</div>
+</div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" style="padding:96px 0;background:#FFFFFF;border-block:1px solid #DDE0EA">
+<div style="max-width:1200px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;gap:56px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:760px">
+<div class="eyebrow">תוצאות</div>
+<h2 style="margin:0;font-size:clamp(32px,4.4vw,54px);font-weight:900;line-height:1.12;letter-spacing:-.6px">ככה נראים חשבונות של תלמידים</h2>
+<p style="margin:0;font-size:20px;color:#3B4054">צילומי מסך ישירות מפלטפורמות המסחר. סכומי החשבון הוסתרו לפרטיות.</p>
+</div>
+
+<p class="swipehint">החליקו הצידה לעוד צילומי מסך</p>
+<div class="gallery" style="display:flex;flex-wrap:wrap;justify-content:center;gap:44px 32px">
+<figure style="margin:0;width:260px;display:flex;flex-direction:column;gap:14px">
+<div class="phone"><img src="proof-1-gpro.webp" alt="מניית GPRO עם שינוי יומי של 78.73 אחוז"></div>
+<figcaption class="cap"><span class="num">GPRO +78.73%</span> שינוי יומי</figcaption>
+</figure>
+<figure style="margin:0;width:260px;display:flex;flex-direction:column;gap:14px">
+<div class="phone"><img src="proof-2-weekly.webp" alt="תשואה כוללת בשבוע החולף של 95.08 אחוז"></div>
+<figcaption class="cap"><span class="num">+95.08%</span> תשואה שבועית</figcaption>
+</figure>
+<figure style="margin:0;width:260px;display:flex;flex-direction:column;gap:14px">
+<div class="phone"><img src="proof-3-tron.webp" alt="גרף TRON עם רווח של 4,250 דולר"></div>
+<figcaption class="cap"><span class="num">TRON +$4,250</span> בפוזיציה אחת</figcaption>
+</figure>
+<figure style="margin:0;width:260px;display:flex;flex-direction:column;gap:14px">
+<div class="phone"><img src="proof-4-positions.webp" alt="פוזיציות פתוחות עם רווח יומי של 4,080 דולר"></div>
+<figcaption class="cap"><span class="num">+$4,080</span> רווח יומי</figcaption>
+</figure>
+<figure style="margin:0;width:260px;display:flex;flex-direction:column;gap:14px">
+<div class="phone"><img src="proof-5-portfolio.webp" alt="תיק מניות עם עלייה בשבוע האחרון"></div>
+<figcaption class="cap">תיק מניות, מבט שבועי</figcaption>
+</figure>
+<figure style="margin:0;width:260px;display:flex;flex-direction:column;gap:14px">
+<div class="phone"><img src="proof-7-clx.webp" alt="אחזקה במניית CLX עם רווח מאז הקנייה"></div>
+<figcaption class="cap"><span class="num">CLX +17.82%</span> מאז הקנייה</figcaption>
+</figure>
+</div>
+
+<figure style="margin:0;display:flex;flex-direction:column;gap:14px;align-items:center">
+<div style="width:100%;max-width:980px;border:1px solid #DDE0EA;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(11,18,51,.12);background:#FFFFFF">
+<div style="height:34px;background:#EEF0F6;display:flex;align-items:center;gap:7px;padding:0 14px;direction:ltr"><span style="width:10px;height:10px;border-radius:50%;background:#C8CCDA;display:inline-block"></span><span style="width:10px;height:10px;border-radius:50%;background:#C8CCDA;display:inline-block"></span><span style="width:10px;height:10px;border-radius:50%;background:#C8CCDA;display:inline-block"></span></div>
+<img src="proof-6-desktop.webp" alt="שולחן מסחר עם גרפים ורווח יומי של 1,680 דולר" style="width:100%;height:auto;display:block">
+</div>
+<figcaption class="cap">שולחן מסחר חי · <span class="num">+$1,680</span> רווח יומי</figcaption>
+</figure>
+
+<div class="ctabox" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;background:#0B1233;color:#FFFFFF;border-radius:20px;padding:32px 40px">
+<div style="font-size:clamp(24px,3vw,34px);font-weight:800;line-height:1.2;flex:1 1 320px;min-width:0">רוצים ללמוד איך עושים את זה?</div>
+<a href="#join" style="min-height:58px;padding:0 34px;display:inline-flex;align-items:center;font-size:18px;font-weight:700;background:#FFD43B;color:#11131E;border-radius:12px">אני רוצה לשמוע פרטים</a>
+</div>
+
+<p style="margin:0;font-size:14px;color:#6A6F83;max-width:760px">אלה רווחי יום או שבוע של תלמידים בודדים, וחלקם עדיין לא ממומשים. תוצאות העבר לא מבטיחות תוצאות בעתיד.</p>
+</div>
+</section>
+
+<!-- METHOD -->
+<section id="method" style="padding:96px 0">
+<div style="max-width:1200px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:720px">
+<div class="eyebrow">השיטה</div>
+<h2 style="margin:0;font-size:clamp(32px,4.4vw,54px);font-weight:900;line-height:1.12;letter-spacing:-.6px">ארבעה שלבים, מאפס ועד שעושים את זה לבד</h2>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<div class="step" style="flex:1 1 250px;min-width:0;background:#FFFFFF;border:1px solid #DDE0EA;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px">
+<div style="width:44px;height:44px;border-radius:12px;background:#2A3BFF;color:#FFFFFF;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center">1</div>
+<h3 style="margin:0;font-size:24px;font-weight:800">מכירים את המגרש</h3>
+<p style="margin:0;font-size:16px;color:#3B4054">מה זה שוק ההון, מי משחק בו, ואיך פותחים חשבון בלי לפחד.</p>
+</div>
+<div class="step" style="flex:1 1 250px;min-width:0;background:#FFFFFF;border:1px solid #DDE0EA;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px">
+<div style="width:44px;height:44px;border-radius:12px;background:#2A3BFF;color:#FFFFFF;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center">2</div>
+<h3 style="margin:0;font-size:24px;font-weight:800">לומדים לקרוא גרף</h3>
+<p style="margin:0;font-size:16px;color:#3B4054">נרות, מגמות ורמות מחיר. מה הגרף מספר לכם, ומה הוא לא.</p>
+</div>
+<div class="step" style="flex:1 1 250px;min-width:0;background:#FFFFFF;border:1px solid #DDE0EA;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px">
+<div style="width:44px;height:44px;border-radius:12px;background:#2A3BFF;color:#FFFFFF;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center">3</div>
+<h3 style="margin:0;font-size:24px;font-weight:800">שומרים על הכסף</h3>
+<p style="margin:0;font-size:16px;color:#3B4054">כמה להכניס לעסקה, איפה לצאת, ואיך מגבילים הפסד לפני שהוא קורה.</p>
+</div>
+<div class="step" style="flex:1 1 250px;min-width:0;background:#FFFFFF;border:1px solid #DDE0EA;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px">
+<div style="width:44px;height:44px;border-radius:12px;background:#2A3BFF;color:#FFFFFF;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center">4</div>
+<h3 style="margin:0;font-size:24px;font-weight:800">עושים את זה באמת</h3>
+<p style="margin:0;font-size:16px;color:#3B4054">עסקאות אמיתיות עם ליווי, עד שאתם יודעים לעשות את זה לבד.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="padding:96px 0;background:#FFFFFF;border-block:1px solid #DDE0EA">
+<div style="max-width:1200px;margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;align-items:center;gap:56px">
+<div style="flex:1 1 320px;min-width:0;max-width:420px">
+<div class="aboutlogo" role="img" aria-label="הלוגו של Noam.Stocks" style="width:100%;aspect-ratio:1 / 1;background:#0B1233;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;direction:ltr;color:#FFFFFF">
+<svg width="140" height="140" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" style="fill:#2A3BFF"></rect><path d="M17 47V18L47 47V18" fill="none" style="stroke:#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="47" cy="18" r="6.5" style="fill:#FFD43B"></circle></svg>
+<span style="font-size:36px;font-weight:800;line-height:1;letter-spacing:-.4px">Noam<span style="color:#FFD43B">.</span>Stocks</span>
+</div>
+</div>
+<div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+<div class="eyebrow">על המנחה</div>
+<h2 style="margin:0;font-size:clamp(32px,4.4vw,54px);font-weight:900;line-height:1.12;letter-spacing:-.6px">היי, אני Noam.Stocks</h2>
+<p style="margin:0;font-size:20px;color:#3B4054;max-width:600px">אני סוחר מקצועי בשוק ההון כבר 5 שנים. בניתי את הקורס כדי להסביר את הדברים בצורה פשוטה, ולהישאר איתכם גם אחרי שהמפגשים נגמרים.</p>
+<p style="margin:0;font-size:20px;color:#3B4054;max-width:600px">אם אתם מתחילים מאפס, זה בדיוק בשבילכם.</p>
+<a href="#join" style="min-height:56px;padding:0 32px;display:inline-flex;align-items:center;font-size:18px;font-weight:700;background:#2A3BFF;color:#FFFFFF;border-radius:12px;margin-top:6px">אני רוצה לשמוע פרטים</a>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding:96px 0">
+<div style="max-width:860px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div class="eyebrow">שאלות</div>
+<h2 style="margin:0;font-size:clamp(32px,4.4vw,54px);font-weight:900;line-height:1.12;letter-spacing:-.6px">שאלות נפוצות</h2>
+</div>
+<div style="display:flex;flex-direction:column;border-top:1px solid #DDE0EA">
+<details style="border-bottom:1px solid #DDE0EA">
+<summary style="display:flex;align-items:center;justify-content:space-between;min-height:68px;font-size:20px;font-weight:700">אני לא יודע כלום על שוק ההון. זה מתאים לי?</summary>
+<p style="margin:0 0 22px;color:#3B4054">כן. הקורס מתחיל מאפס ולא מניח שום ידע קודם.</p>
+</details>
+<details style="border-bottom:1px solid #DDE0EA">
+<summary style="display:flex;align-items:center;justify-content:space-between;min-height:68px;font-size:20px;font-weight:700">האם הקורס מבטיח רווחים?</summary>
+<p style="margin:0 0 22px;color:#3B4054">לא. מסחר בשוק ההון כרוך בסיכון להפסד, והקורס אינו מבטיח תוצאות. הוא מלמד שיטה וניהול סיכונים.</p>
+</details>
+<details style="border-bottom:1px solid #DDE0EA">
+<summary style="display:flex;align-items:center;justify-content:space-between;min-height:68px;font-size:20px;font-weight:700">אונליין או פרונטלי?</summary>
+<p style="margin:0 0 22px;color:#3B4054">שניהם. אתם בוחרים מה נוח לכם.</p>
+</details>
+<details style="border-bottom:1px solid #DDE0EA">
+<summary style="display:flex;align-items:center;justify-content:space-between;min-height:68px;font-size:20px;font-weight:700">מה קורה אחרי שהקורס נגמר?</summary>
+<p style="margin:0 0 22px;color:#3B4054">הליווי ממשיך עד שאתם מבינים את השיטה, גם אחרי המפגש האחרון.</p>
+</details>
+<details style="border-bottom:1px solid #DDE0EA">
+<summary style="display:flex;align-items:center;justify-content:space-between;min-height:68px;font-size:20px;font-weight:700">מתי מתחילים וכמה זה עולה?</summary>
+<p style="margin:0 0 22px;color:#3B4054">המחזור הקרוב נפתח בסוף החודש. את המחיר ופרטי ההרשמה אשלח אחרי שתשאירו פרטים.</p>
+</details>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section id="join" style="padding:96px 0;background:#0B1233;color:#FFFFFF">
+<div style="max-width:1200px;margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;align-items:center;gap:56px">
+<div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<div class="badge" style="font-size:14px;font-weight:700;color:#FFD43B;border:1px solid rgba(255,212,59,.5);padding:6px 14px;border-radius:999px;align-self:flex-start">המחזור הקרוב נפתח בסוף החודש</div>
+<h2 style="margin:0;font-size:clamp(40px,5.6vw,72px);font-weight:900;line-height:1.06;letter-spacing:-1px">מוכנים להתחיל לסחור נכון?</h2>
+<p style="margin:0;font-size:21px;color:#D5D9F2;max-width:460px">השאירו פרטים ואחזור אליכם עם כל המידע: מחיר, מועדים ואיך מתחילים.</p>
+</div>
+<form class="joinform" onsubmit="return false" style="flex:1 1 380px;min-width:0;max-width:500px;background:#FFFFFF;color:#11131E;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:18px;box-shadow:0 28px 60px rgba(0,0,0,.4)">
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="f-name" style="font-size:15px;font-weight:700">שם מלא</label>
+<input id="f-name" type="text" placeholder="איך קוראים לך?" style="box-sizing:border-box;width:100%;height:54px;padding:0 16px;background:#F5F6FA;border:1px solid #DDE0EA;border-radius:12px;color:#11131E;font-family:inherit;font-size:18px">
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="f-phone" style="font-size:15px;font-weight:700">טלפון</label>
+<input id="f-phone" type="tel" placeholder="050-0000000" style="box-sizing:border-box;width:100%;height:54px;padding:0 16px;background:#F5F6FA;border:1px solid #DDE0EA;border-radius:12px;color:#11131E;font-family:inherit;font-size:18px;direction:ltr;text-align:right">
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="f-mail" style="font-size:15px;font-weight:700">אימייל</label>
+<input id="f-mail" type="email" placeholder="name@example.com" style="box-sizing:border-box;width:100%;height:54px;padding:0 16px;background:#F5F6FA;border:1px solid #DDE0EA;border-radius:12px;color:#11131E;font-family:inherit;font-size:18px;direction:ltr;text-align:right">
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="f-level" style="font-size:15px;font-weight:700">יש לך ניסיון במסחר?</label>
+<select id="f-level" style="box-sizing:border-box;width:100%;height:54px;padding:0 12px;background:#F5F6FA;border:1px solid #DDE0EA;border-radius:12px;color:#11131E;font-family:inherit;font-size:18px">
+<option>אין לי ניסיון בכלל</option>
+<option>התחלתי קצת בעצמי</option>
+<option>אני כבר סוחר</option>
+</select>
+</div>
+<button type="button" style="height:60px;border:0;border-radius:12px;background:#2A3BFF;color:#FFFFFF;font-family:inherit;font-size:19px;font-weight:700;cursor:pointer">שלחו לי פרטים</button>
+<div style="font-size:13px;color:#6A6F83">אשתמש בפרטים רק כדי לחזור אליכם בנוגע לקורס.</div>
+</form>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer style="padding:44px 0 56px;background:#070C24;color:#B4B9D4">
+<div style="max-width:1200px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;gap:18px">
+<div role="img" aria-label="Noam.Stocks" style="display:inline-flex;align-items:center;gap:10px;direction:ltr;unicode-bidi:isolate;align-self:flex-start;color:#FFFFFF">
+<svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" style="fill:#2A3BFF"></rect><path d="M17 47V18L47 47V18" fill="none" style="stroke:#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="47" cy="18" r="6.5" style="fill:#FFD43B"></circle></svg>
+<span style="font-size:22px;font-weight:800;line-height:1">Noam<span style="color:#FFD43B">.</span>Stocks</span>
+</div>
+<p class="legal" style="margin:0;font-size:13px;line-height:1.75;max-width:920px">הצהרת סיכון וגילוי נאות: האתר והקורס נועדו ללימוד בלבד ואין בהם ייעוץ השקעות, שיווק השקעות או המלצה לבצע פעולה כלשהי. מסחר בשוק ההון כרוך בסיכון, כולל הפסד של כל ההון המושקע. תוצאות העבר, לרבות צילומי המסך המוצגים באתר, אינן מעידות על תוצאות עתידיות, והן תוצאות של בודדים שאינן מייצגות כל משתתף. חלק מהרווחים המוצגים הם רווחים לא ממומשים. אין התחייבות לרווח.</p>
+<div style="font-size:13px;color:#8A90AE">© Noam.Stocks</div>
+</div>
+</footer>
+
+</div>
+<a class="stickycta" href="#join">השאירו פרטים</a>
+<script>
+(function(){var d=document,b=d.querySelector('.stickycta'),t=[d.querySelector('.ctarow'),d.getElementById('join')],v=[true,false];
+if(!b||!('IntersectionObserver' in window))return;
+function u(){b.classList.toggle('show',!v[0]&&!v[1])}
+t.forEach(function(e,i){new IntersectionObserver(function(r){v[i]=r[0].isIntersecting;u()}).observe(e)});
+d.documentElement.classList.add('js');u();})();
+</script>
+</body>
+</html>
